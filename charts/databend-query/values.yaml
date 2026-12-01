@@ -128,6 +128,24 @@ config:
       otlp_endpoint: ""
       otlp_protocol: "http"
       otlp_labels: {}
+    # [log.history]: persist logs into the system_history database
+    # (log_history, query_history, profile_history, ...) on the query's storage.
+    history:
+      enabled: false
+      level: "INFO"
+      # How often expired rows are deleted, in hours.
+      retentionInterval: 24
+      # History tables to create, with retention in hours.
+      # Databend only creates the tables listed here, except log_history,
+      # which is always created (168 hours if not listed).
+      # Overriding this list replaces it entirely.
+      tables:
+        - name: log_history        # raw logs; the other tables are derived from it
+          retention: 72            # 3 days
+        - name: query_history      # one row per query
+          retention: 4320          # 180 days
+        - name: profile_history    # query execution profiles
+          retention: 72            # 3 days
 
   # [meta]
   meta:
