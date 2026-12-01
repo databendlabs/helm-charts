@@ -2,6 +2,31 @@ apiVersion: v1
 entries:
   databend-meta:
   - apiVersion: v2
+    appVersion: v1.2.969-nightly
+    created: "2026-12-01T11:53:23.498294325Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 1.x.x
+    description: A Helm chart for databend meta
+    digest: df96bba688ff63589a10de8da2f7c3339e0af9e9ac14b4aa09b0b5979a99caf9
+    home: https://databend.com
+    icon: https://databend.com/img/favicon.svg
+    keywords:
+    - olap
+    - cloud data warehouse
+    - meta
+    - kv
+    maintainers:
+    - email: cloud.dev@databend.com
+      name: cloud.dev
+      url: https://databend.com
+    name: databend-meta
+    type: application
+    urls:
+    - https://github.com/databendlabs/helm-charts/releases/download/databend-meta-0.13.0/databend-meta-0.13.0.tgz
+    version: 0.13.0
+  - apiVersion: v2
     appVersion: v1.2.881
     created: "2026-05-15T06:42:47.168127539Z"
     dependencies:
@@ -1045,6 +1070,30 @@ entries:
     - https://charts.databend.rs/databend-meta-0.1.0.tgz
     version: 0.1.0
   databend-query:
+  - apiVersion: v2
+    appVersion: v1.2.969-nightly
+    created: "2026-12-01T11:53:23.77857787Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 1.x.x
+    description: A Helm chart for databend query
+    digest: 21d53761aa40b4c2fbc6bffc2e4fd9ee2787a70e91069285052d6d197093014e
+    home: https://databend.com
+    icon: https://databend.com/img/favicon.svg
+    keywords:
+    - olap
+    - cloud data warehouse
+    - query
+    maintainers:
+    - email: cloud.dev@databend.com
+      name: cloud.dev
+      url: https://databend.com
+    name: databend-query
+    type: application
+    urls:
+    - https://github.com/databendlabs/helm-charts/releases/download/databend-query-0.14.0/databend-query-0.14.0.tgz
+    version: 0.14.0
   - apiVersion: v2
     appVersion: v1.2.881
     created: "2026-05-15T06:42:47.33113434Z"
@@ -2493,4 +2542,4 @@ entries:
     urls:
     - https://charts.databend.rs/databend-query-0.1.0.tgz
     version: 0.1.0
-generated: "2026-05-15T06:42:47.331879055Z"
+generated: "2026-12-01T11:53:23.779186744Z"
