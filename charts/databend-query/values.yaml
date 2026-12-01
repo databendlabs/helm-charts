@@ -135,14 +135,17 @@ config:
       level: "INFO"
       # How often expired rows are deleted, in hours.
       retentionInterval: 24
-      # Per-table retention in hours. Tables not listed use Databend's defaults.
-      tables: []
-      # - name: log_history
-      #   retention: 72
-      # - name: query_history
-      #   retention: 4320
-      # - name: profile_history
-      #   retention: 72
+      # History tables to create, with retention in hours.
+      # Databend only creates the tables listed here, except log_history,
+      # which is always created (168 hours if not listed).
+      # Overriding this list replaces it entirely.
+      tables:
+        - name: log_history        # raw logs; the other tables are derived from it
+          retention: 72            # 3 days
+        - name: query_history      # one row per query
+          retention: 4320          # 180 days
+        - name: profile_history    # query execution profiles
+          retention: 72            # 3 days
 
   # [meta]
   meta:
