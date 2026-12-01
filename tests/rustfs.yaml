@@ -1,0 +1,17 @@
+# RustFS values for the k3d CI test (chart rustfs/rustfs 0.0.91).
+mode:
+  standalone:
+    enabled: true
+  distributed:
+    enabled: false
+image:
+  rustfs:
+    tag: "1.0.0-alpha.91"
+secret:
+  rustfs:
+    access_key: "rustfsuser"
+    secret_key: "rustfspassword"
+ingress:
+  enabled: false
+storageclass:
+  dataStorageSize: 2Gi

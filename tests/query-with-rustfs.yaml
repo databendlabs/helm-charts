@@ -10,8 +10,8 @@ config:
   storage:
     type: s3
     s3:
-      endpoint_url: "http://minio.minio.svc:9000"
-      access_key_id: "miniouser"
-      secret_access_key: "miniopassword"
+      endpoint_url: "http://rustfs-svc.rustfs.svc:9000"
+      access_key_id: "rustfsuser"
+      secret_access_key: "rustfspassword"
 service:
   type: LoadBalancer
