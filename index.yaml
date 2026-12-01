@@ -1072,6 +1072,30 @@ entries:
   databend-query:
   - apiVersion: v2
     appVersion: v1.2.969-nightly
+    created: "2026-12-01T12:24:51.024863634Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 1.x.x
+    description: A Helm chart for databend query
+    digest: e1df2806b7e5dd2c90eaacdb8d46f53a3fc75aef8e8102b616500f4477a535cd
+    home: https://databend.com
+    icon: https://databend.com/img/favicon.svg
+    keywords:
+    - olap
+    - cloud data warehouse
+    - query
+    maintainers:
+    - email: cloud.dev@databend.com
+      name: cloud.dev
+      url: https://databend.com
+    name: databend-query
+    type: application
+    urls:
+    - https://github.com/databendlabs/helm-charts/releases/download/databend-query-0.14.1/databend-query-0.14.1.tgz
+    version: 0.14.1
+  - apiVersion: v2
+    appVersion: v1.2.969-nightly
     created: "2026-12-01T11:53:23.77857787Z"
     dependencies:
     - name: common
@@ -2542,4 +2566,4 @@ entries:
     urls:
     - https://charts.databend.rs/databend-query-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-01T11:53:23.779186744Z"
+generated: "2026-12-01T12:24:51.025021521Z"
