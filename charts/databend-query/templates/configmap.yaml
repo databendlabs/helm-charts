@@ -74,6 +74,21 @@ data:
         {{ $key }} = {{ $value | quote }}
         {{- end }}
       {{- end }}
+      {{- with .Values.config.log.history }}
+      {{- if .enabled }}
+      [log.history]
+        on = true
+        level = {{ .level | default "INFO" | quote }}
+        retention_interval = {{ .retentionInterval | default 24 | int }}
+        {{- range .tables }}
+        [[log.history.tables]]
+          table_name = {{ .name | quote }}
+          {{- if .retention }}
+          retention = {{ .retention | int }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- end }}
 
     [meta]
       {{- if .Values.config.meta.generateEndpoints }}
