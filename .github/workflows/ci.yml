@@ -46,7 +46,7 @@ jobs:
 
       - name: Helm Deps
         run: |
-          helm repo add minio https://charts.min.io/
+          helm repo add rustfs https://charts.rustfs.com
           helm repo add bitnami https://charts.bitnami.com/bitnami
           helm plugin install https://github.com/databus23/helm-diff
 
@@ -69,13 +69,17 @@ jobs:
             --wait --timeout 2m0s
           kubectl get pods -n databend-meta
 
-      - name: Install MinIO
+      # Keep the RustFS version in sync with Databend's CI
+      # (tests/sqllogictests/scripts/docker-compose-iceberg-tpch.yml in databendlabs/databend).
+      - name: Install RustFS
         shell: bash
         run: |
-          helm upgrade --install minio minio/minio \
-            --namespace minio --create-namespace \
-            --values tests/minio.yaml \
-            --wait --timeout 1m0s
+          helm upgrade --install rustfs rustfs/rustfs \
+            --version 0.0.91 \
+            --namespace rustfs --create-namespace \
+            --values tests/rustfs.yaml \
+            --wait --timeout 2m0s
+          kubectl get pods -n rustfs
 
       - name: Install Databend Query
         shell: bash
@@ -85,10 +89,10 @@ jobs:
           helm lint .
           helm diff upgrade --install cluster1 . \
             --namespace tenant1 \
-            --values ../../tests/query-with-minio.yaml
+            --values ../../tests/query-with-rustfs.yaml
           helm upgrade --install cluster1 . \
             --namespace tenant1 --create-namespace \
-            --values ../../tests/query-with-minio.yaml \
+            --values ../../tests/query-with-rustfs.yaml \
             --set workload=${{ matrix.workload }} \
             --wait --timeout 1m0s
           kubectl get pods -n tenant1
@@ -104,5 +108,7 @@ jobs:
       - name: Collect Logs
         if: always()
         run: |
+          kubectl get pods -A
+          kubectl logs --tail=1000 -n rustfs -l app.kubernetes.io/name=rustfs
           kubectl logs --tail=1000 -n databend-meta -l app.kubernetes.io/name=databend-meta
           kubectl logs --tail=1000 -n tenant1 -l app.kubernetes.io/name=databend-query
