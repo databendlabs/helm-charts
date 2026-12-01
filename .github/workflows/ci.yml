@@ -79,6 +79,9 @@ jobs:
             --namespace rustfs --create-namespace \
             --values tests/rustfs.yaml \
             --wait --timeout 2m0s
+          # helm --wait does not wait here: the chart's single-replica Deployment
+          # uses maxUnavailable=1, so it counts as ready with 0 ready pods.
+          kubectl -n rustfs rollout status deployment/rustfs --timeout 2m
           kubectl get pods -n rustfs
 
       - name: Install Databend Query
